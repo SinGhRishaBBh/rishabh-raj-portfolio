@@ -5,7 +5,6 @@ import { UIProvider } from "@/context/UIContext";
 import { Navigation } from "@/components/ui/Navigation";
 import { GlobalControls } from "@/components/ui/GlobalControls";
 import { ProfessionalView } from "@/components/ui/ProfessionalView";
-import { BackButton } from "@/components/ui/BackButton";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -68,7 +67,6 @@ export default function RootLayout({
         <UIProvider>
           <GlobalControls />
           <Navigation />
-          <BackButton />
           <ProfessionalView />
           <main className="flex-1 flex flex-col relative z-10">{children}</main>
         </UIProvider>

@@ -13,7 +13,7 @@ export function GlobalControls() {
       <button
         onClick={() => setMode(mode === "cinematic" ? "professional" : "cinematic")}
         className={clsx(
-          "flex items-center gap-2 px-3 py-1.5 rounded-sm border transition-colors duration-200 text-xs tracking-widest uppercase font-mono font-semibold focus:outline-none focus:ring-2 focus:ring-gold",
+          "flex h-10 items-center gap-2 px-3 rounded-sm border transition-colors duration-200 text-xs tracking-widest uppercase font-mono font-semibold focus:outline-none focus:ring-2 focus:ring-gold",
           mode === "cinematic" 
             ? "border-mist/30 text-mist hover:text-white hover:border-gold/60 hover:bg-gold/10" 
             : "border-rose-800 text-rose-800 bg-rose-50"

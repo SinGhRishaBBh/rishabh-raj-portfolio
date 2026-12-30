@@ -40,7 +40,7 @@ export const projectsData: ProjectDetail[] = [
     architecture:
       "Orchestrated multi-GPU parallel inference using SLURM and PBS job schedulers across NVIDIA DGX systems. Implemented data parsing modules optimized for genomic file formats (VCF/FASTA).",
     results:
-      "Achieved high-throughput model evaluation, establishing baseline variant-effect prediction scores for ClinVar variants in a reproducible and containerized environment.",
+      "Achieved high-throughput model evaluation, establishing baseline variant-effect prediction scores for ClinVar variants in a reproducible environment.",
     contribution:
       "Built and deployed the pipeline, configured job schedulers on the NVIDIA DGX cluster, optimized multi-GPU inference throughput, and generated validation metrics.",
     technologies: ["Evo2", "AlphaGenome", "PyTorch", "CUDA", "SLURM", "PBS", "DGX", "Python", "HPC", "Genomics"],
@@ -51,7 +51,7 @@ export const projectsData: ProjectDetail[] = [
       "Evaluated variant-effect prediction performance on curated genomic benchmarks",
     ],
     previewImage: "/project-evo2.png",
-    repoUrl: "https://github.com/rishabh-raj",
+    repoUrl: "https://github.com/SinGhRishaBBh",
   },
   {
     id: "airware",
@@ -82,7 +82,7 @@ export const projectsData: ProjectDetail[] = [
       "Created responsive visualization dashboards for environmental insights",
     ],
     previewImage: "/laboratory-bg.png",
-    repoUrl: "https://github.com/rishabh-raj",
+    repoUrl: "https://github.com/SinGhRishaBBh",
   },
   {
     id: "infrascan",
@@ -104,7 +104,7 @@ export const projectsData: ProjectDetail[] = [
     results:
       "A robust computer vision prototype producing high classification accuracy and precise localization of spallation, cracks, and rust patches.",
     contribution:
-      "Designed and implemented the classification and segmentation models, labeled datasets, and integrated the inspection visualizer overlay.",
+      "Designed and implemented the classification and segmentation models and integrated the inspection visualizer overlay.",
     technologies: ["Python", "PyTorch", "OpenCV", "Image Classification", "Segmentation", "Deep Learning", "Computer Vision"],
     highlights: [
       "Built image classification and segmentation pipeline for structural damage detection",
@@ -113,6 +113,79 @@ export const projectsData: ProjectDetail[] = [
       "Developed evaluation framework with performance metrics for model assessment",
     ],
     previewImage: "/stronghold-bg.png",
-    repoUrl: "https://github.com/rishabh-raj",
+    repoUrl: "https://github.com/SinGhRishaBBh",
+  },
+  {
+    id: "mediai",
+    quest: "Quest 04",
+    name: "MediAI",
+    subtitle: "Multilingual Clinical Lab Explainer",
+    tagline: "Multilingual Clinical Lab Explainer & Triage App (Informational — Not Clinically Validated)",
+    focus: "applied-ml",
+    description:
+      "A multilingual clinical lab explainer and triage application supporting English, Hindi, and Hinglish. Informational only and not clinically validated.",
+    longDescription:
+      "MediAI is a multilingual clinical lab explainer and triage application supporting English, Hindi, and Hinglish. Built with MedGemma and LiteRT-LM on a Python and Gradio backend hosted on Hugging Face Spaces, paired with a React Native and Expo TypeScript client communicating via REST API and Server-Sent Events. MediAI is strictly informational and is not clinically validated.",
+    problem:
+      "Patients often struggle to interpret clinical laboratory reports and triage guidance, particularly across regional languages such as Hindi and Hinglish.",
+    approach:
+      "Combined MedGemma and LiteRT-LM behind a Python and Gradio service on Hugging Face Spaces, connected to a React Native and Expo TypeScript mobile app using REST API and Server-Sent Events. Outputs are explicitly framed as informational and not clinically validated.",
+    architecture:
+      "Client-server architecture with a React Native (Expo, TypeScript) frontend and a Python backend using MedGemma, LiteRT-LM, and Gradio on Hugging Face Spaces, streaming responses over REST API and Server-Sent Events.",
+    results:
+      "Working multilingual clinical lab explanation and triage prototype supporting English, Hindi, and Hinglish. Intended strictly for informational use and not clinically validated.",
+    contribution:
+      "Designed and implemented the multilingual lab explanation and triage workflow, Python/Gradio backend on Hugging Face Spaces, and React Native / Expo TypeScript client with REST API and Server-Sent Events streaming.",
+    technologies: [
+      "MedGemma",
+      "LiteRT-LM",
+      "Python",
+      "Gradio",
+      "Hugging Face Spaces",
+      "React Native",
+      "Expo",
+      "TypeScript",
+      "REST API",
+      "Server-Sent Events",
+    ],
+    highlights: [
+      "Multilingual clinical lab explanations and triage in English, Hindi, and Hinglish",
+      "Powered by MedGemma and LiteRT-LM with Python and Gradio on Hugging Face Spaces",
+      "Cross-platform React Native and Expo client in TypeScript",
+      "Real-time streaming via REST API and Server-Sent Events (informational only, not clinically validated)",
+    ],
+    previewImage: "/laboratory-bg.png",
+    repoUrl: "https://github.com/SinGhRishaBBh",
+  },
+  {
+    id: "graph-memory",
+    quest: "Quest 05",
+    name: "Graph Memory",
+    subtitle: "Cross-Platform AI Memory",
+    tagline: "Knowledge-Graph AI Memory System (In Development)",
+    focus: "engineering",
+    description:
+      "A cross-platform AI memory system using a knowledge graph, built with Python, KuzuDB, and LiquidAI LFM2-1.2B. In development.",
+    longDescription:
+      "Graph Memory is a cross-platform AI memory system that uses a knowledge graph to organize and retrieve persistent context across platforms. Built with Python, KuzuDB, and LiquidAI LFM2-1.2B. This project is currently in development.",
+    problem:
+      "AI assistants often lack persistent, structured, cross-platform memory capable of representing entities and relationships rather than flat text snippets.",
+    approach:
+      "Integrating KuzuDB as an embedded graph database in Python with LiquidAI LFM2-1.2B to extract, link, and query structured knowledge-graph memory across platforms. Currently in development.",
+    architecture:
+      "Python knowledge-graph memory layer backed by KuzuDB and LiquidAI LFM2-1.2B for entity-relation extraction and graph retrieval. Currently in development.",
+    results:
+      "In development — building core knowledge-graph storage and model integration with KuzuDB and LiquidAI LFM2-1.2B.",
+    contribution:
+      "Designing and building the cross-platform knowledge-graph memory architecture, KuzuDB integration, and LiquidAI LFM2-1.2B pipeline in Python (in development).",
+    technologies: ["Python", "KuzuDB", "LiquidAI LFM2-1.2B", "Knowledge Graph", "In Development"],
+    highlights: [
+      "Cross-platform AI memory architecture backed by a knowledge graph",
+      "Embedded graph storage and querying with KuzuDB in Python",
+      "Local language model integration using LiquidAI LFM2-1.2B",
+      "Currently in development",
+    ],
+    previewImage: "/dojo-bg.png",
+    repoUrl: "https://github.com/SinGhRishaBBh",
   },
 ];

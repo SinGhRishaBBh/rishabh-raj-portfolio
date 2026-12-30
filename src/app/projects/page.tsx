@@ -4,7 +4,7 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import clsx from "clsx";
-import { Dna, Wind, Building2, ArrowLeft, ArrowRight } from "lucide-react";
+import { Dna, Wind, Building2, Stethoscope, Network, ArrowLeft, ArrowRight } from "lucide-react";
 import { CinematicBackground } from "@/components/ui/CinematicBackground";
 import { projectsData } from "@/content/projects";
 
@@ -24,6 +24,8 @@ const iconMap = {
   evo2: Dna,
   airware: Wind,
   infrascan: Building2,
+  mediai: Stethoscope,
+  "graph-memory": Network,
 };
 
 export default function ProjectsPage() {

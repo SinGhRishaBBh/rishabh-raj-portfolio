@@ -77,9 +77,9 @@ export default function SkillsPage() {
       </div>
 
       <div
-        className="relative z-10 mx-auto flex min-h-screen w-full max-w-7xl flex-col justify-center px-5 pb-16 pt-32 sm:px-8 md:px-12 lg:px-16 lg:py-24"
+        className="relative z-10 mx-auto flex min-h-screen w-full max-w-7xl flex-col justify-start px-5 pb-16 pt-36 sm:px-8 md:px-12 lg:px-16 lg:pb-24 lg:pt-44"
       >
-        <div className="grid gap-8 xl:grid-cols-[0.78fr_1.22fr] xl:items-end">
+        <div className="grid gap-8 xl:grid-cols-[0.78fr_1.22fr] xl:items-start">
           <header className="max-w-3xl">
             <p
               className="mb-4 text-xs font-light uppercase tracking-[0.32em] text-crimson sm:text-sm"

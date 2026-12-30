@@ -139,14 +139,11 @@ export default function ExperiencePage() {
           <div className="flex flex-col gap-10 lg:flex-row lg:gap-16 xl:gap-24">
             <div className="lg:w-[340px] xl:w-[380px] shrink-0">
               <div className="relative flex flex-col gap-0">
-                <div
-                  aria-hidden="true"
-                  className="absolute left-[18px] top-6 bottom-6 w-px bg-gradient-to-b from-gold/50 via-mist/20 to-transparent"
-                />
-
-                {experiences.map((exp) => {
+                {experiences.map((exp, index) => {
                   const Icon = exp.icon;
                   const isActive = activeId === exp.id;
+                  const isFirst = index === 0;
+                  const isLast = index === experiences.length - 1;
 
                   return (
                     <button
@@ -160,10 +157,25 @@ export default function ExperiencePage() {
                         "hover:bg-parchment/5 rounded-sm"
                       )}
                     >
-                      <div className="relative z-10 mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border transition-colors duration-200"
+                      {!isFirst && (
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute left-[26px] top-0 h-[46px] w-px -translate-x-1/2 bg-gradient-to-b from-mist/25 to-gold/40 z-0"
+                        />
+                      )}
+                      {!isLast && (
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute left-[26px] top-[46px] bottom-0 w-px -translate-x-1/2 bg-gradient-to-b from-gold/40 to-mist/25 z-0"
+                        />
+                      )}
+                      <div
+                        className="relative z-10 mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border transition-colors duration-200"
                         style={{
                           borderColor: isActive ? "rgba(197,160,89,0.7)" : "rgba(169,174,177,0.2)",
-                          backgroundColor: isActive ? "rgba(197,160,89,0.12)" : "rgba(15,16,17,0.6)",
+                          background: isActive
+                            ? "linear-gradient(rgba(197,160,89,0.12), rgba(197,160,89,0.12)), #0f1011"
+                            : "#0f1011",
                           boxShadow: isActive ? "0 0 18px rgba(197,160,89,0.25)" : "none",
                         }}
                       >

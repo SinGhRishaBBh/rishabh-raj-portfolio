@@ -95,13 +95,13 @@ export function ProfessionalView() {
 
             <div className="flex flex-wrap md:flex-col gap-3 shrink-0">
               <a
-                href="mailto:rishabh@example.com"
+                href="mailto:rishabh079singh@gmail.com"
                 className="inline-flex items-center gap-2 border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 shadow-sm hover:border-slate-300 hover:text-slate-900"
               >
                 <Mail size={15} className="text-rose-800" /> Email Direct
               </a>
               <a
-                href="https://linkedin.com/in/rishabh-raj"
+                href="https://www.linkedin.com/in/rishabh-raj-767b13212/"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 shadow-sm hover:border-slate-300 hover:text-slate-900"
@@ -109,7 +109,7 @@ export function ProfessionalView() {
                 <Globe size={15} className="text-rose-800" /> LinkedIn
               </a>
               <a
-                href="https://github.com/rishabh-raj"
+                href="https://github.com/SinGhRishaBBh"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 shadow-sm hover:border-slate-300 hover:text-slate-900"
@@ -296,6 +296,40 @@ export function ProfessionalView() {
                 ))}
               </div>
             </div>
+
+            {/* Project 4 */}
+            <div className="border border-slate-200 bg-white p-6 shadow-sm flex flex-col justify-between space-y-4">
+              <div className="space-y-2">
+                <span className="text-[10px] font-bold uppercase tracking-widest text-rose-800">Quest 04 · Applied ML</span>
+                <h4 className="text-base font-bold text-slate-900">MediAI</h4>
+                <p className="text-xs text-slate-500 font-medium">Multilingual Clinical Lab Explainer</p>
+                <p className="text-xs text-slate-600 leading-5">
+                  Multilingual clinical lab explainer and triage app (English, Hindi, Hinglish). Informational only and not clinically validated.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-1">
+                {["MedGemma", "LiteRT-LM", "Python", "Gradio", "React Native", "Expo"].map((t) => (
+                  <span key={t} className="bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-700">{t}</span>
+                ))}
+              </div>
+            </div>
+
+            {/* Project 5 */}
+            <div className="border border-slate-200 bg-white p-6 shadow-sm flex flex-col justify-between space-y-4">
+              <div className="space-y-2">
+                <span className="text-[10px] font-bold uppercase tracking-widest text-rose-800">Quest 05 · In Development</span>
+                <h4 className="text-base font-bold text-slate-900">Graph Memory</h4>
+                <p className="text-xs text-slate-500 font-medium">Cross-Platform AI Memory</p>
+                <p className="text-xs text-slate-600 leading-5">
+                  Cross-platform AI memory system using a knowledge graph. Currently in development.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-1">
+                {["Python", "KuzuDB", "LiquidAI LFM2-1.2B", "In development"].map((t) => (
+                  <span key={t} className="bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-700">{t}</span>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
@@ -308,12 +342,12 @@ export function ProfessionalView() {
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {[
-              { title: "Evo2 Variant Benchmarking", area: "Foundation Models", status: "Ongoing", detail: "Zero-shot LLR scores vs. ClinVar pathogenic/benign variants." },
-              { title: "AlphaGenome Analysis", area: "Genomics", status: "Ongoing", detail: "Regulatory element impact predictions across gene expression tracks." },
+              { title: "Evo2 Variant Benchmarking", area: "Foundation Models", status: "Completed", detail: "Zero-shot LLR scores vs. ClinVar pathogenic/benign variants." },
+              { title: "AlphaGenome Analysis", area: "Genomics", status: "Completed", detail: "Regulatory element impact predictions across gene expression tracks." },
               { title: "AirWare Technical Review", area: "Environmental AI", status: "Submitted", detail: "AQI prediction manuscript submitted for journal publication (CSIR–CRRI)." },
               { title: "Bridge Damage Detection", area: "Computer Vision", status: "Completed", detail: "Multi-label damage classification and region segmentation." },
               { title: "Genomic DGX Inference", area: "HPC Computing", status: "Completed", detail: "Multi-GPU SLURM/PBS pipeline for high-throughput genomic inference." },
-              { title: "Model Eval Framework", area: "Benchmarking", status: "Ongoing", detail: "Standardized evaluation metrics (AUC-ROC, PR curves) for genomic models." },
+              { title: "Model Eval Framework", area: "Benchmarking", status: "Completed", detail: "Standardized evaluation metrics (AUC-ROC, PR curves) for genomic models." },
             ].map((r) => (
               <div key={r.title} className="border border-slate-200 bg-white p-4 shadow-sm space-y-2">
                 <div className="flex justify-between items-start">
@@ -376,7 +410,7 @@ export function ProfessionalView() {
           <div className="border border-rose-200 bg-rose-50/60 p-8 text-center space-y-4">
             <h3 className="text-2xl font-extrabold text-slate-900">Curriculum Vitae</h3>
             <p className="text-sm text-slate-600 max-w-xl mx-auto">
-              Download the official single-page PDF resume containing full employment timeline, academic background, and technical citations.
+              Download my PDF resume with work experience, education, projects and technical skills.
             </p>
             <div>
               <Link
@@ -398,8 +432,8 @@ export function ProfessionalView() {
           <div className="flex flex-wrap justify-center gap-6 text-xs font-semibold text-rose-800 uppercase tracking-wider pt-2">
             <a href="tel:+917903065439" className="hover:underline focus:outline-none focus:ring-2 focus:ring-rose-800 p-1" aria-label="Call Rishabh Raj at +91 7903065439">+91 7903065439</a>
             <a href="mailto:rishabh079singh@gmail.com" className="hover:underline focus:outline-none focus:ring-2 focus:ring-rose-800 p-1" aria-label="Send email to rishabh079singh@gmail.com">rishabh079singh@gmail.com</a>
-            <a href="https://linkedin.com/in/rishabhraj-767b13212" target="_blank" rel="noopener noreferrer" className="hover:underline focus:outline-none focus:ring-2 focus:ring-rose-800 p-1" aria-label="Visit Rishabh Raj's LinkedIn profile">LinkedIn</a>
-            <a href="https://github.com/rishabhraj" target="_blank" rel="noopener noreferrer" className="hover:underline focus:outline-none focus:ring-2 focus:ring-rose-800 p-1" aria-label="Visit Rishabh Raj's GitHub profile">GitHub</a>
+            <a href="https://www.linkedin.com/in/rishabh-raj-767b13212/" target="_blank" rel="noopener noreferrer" className="hover:underline focus:outline-none focus:ring-2 focus:ring-rose-800 p-1" aria-label="Visit Rishabh Raj's LinkedIn profile">LinkedIn</a>
+            <a href="https://github.com/SinGhRishaBBh" target="_blank" rel="noopener noreferrer" className="hover:underline focus:outline-none focus:ring-2 focus:ring-rose-800 p-1" aria-label="Visit Rishabh Raj's GitHub profile">GitHub</a>
           </div>
         </section>
 

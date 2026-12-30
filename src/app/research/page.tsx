@@ -61,8 +61,8 @@ const categories: ResearchCategory[] = [
         tools: ["Evo2", "PyTorch", "CUDA", "SLURM", "PBS", "DGX", "Python"],
         dataset: "ClinVar — clinically annotated variants including BRCA1 pathogenic and benign mutations.",
         result:
-          "Benchmarking pipeline successfully executed on NVIDIA DGX HPC infrastructure. Baseline variant-effect prediction performance established. Specific numerical results are part of ongoing institutional research at CSIR–IGIB.",
-        status: "Ongoing",
+          "Benchmarking pipeline successfully executed on NVIDIA DGX HPC infrastructure at CSIR–IGIB, establishing baseline variant-effect prediction performance.",
+        status: "Completed",
       },
     ],
   },
@@ -82,8 +82,8 @@ const categories: ResearchCategory[] = [
         tools: ["AlphaGenome", "PyTorch", "CUDA", "SLURM", "Python", "HPC"],
         dataset: "ClinVar variants with high-confidence pathogenicity labels; focus on BRCA1 and other well-characterised genes.",
         result:
-          "Agreement cases provided high-confidence variant classifications. Conflicting predictions surfaced biologically complex variants highlighting complementary failure modes of sequence-based vs. functional modelling approaches. Ongoing at CSIR–IGIB.",
-        status: "Ongoing",
+          "Agreement cases provided high-confidence variant classifications. Conflicting predictions surfaced biologically complex variants highlighting complementary failure modes of sequence-based vs. functional modelling approaches (conducted at CSIR–IGIB).",
+        status: "Completed",
       },
     ],
   },
@@ -120,9 +120,9 @@ const categories: ResearchCategory[] = [
         objective:
           "Build an automated computer vision pipeline to detect structural damage — cracks, corrosion, and anomalies — in bridge inspection imagery.",
         approach:
-          "Collected and labelled bridge inspection image datasets. Trained deep learning models for image classification and damage region segmentation. Implemented evaluation framework with standard classification metrics.",
+          "Worked with bridge inspection image datasets. Trained deep learning models for image classification and damage region segmentation. Implemented evaluation framework with standard classification metrics.",
         tools: ["Python", "PyTorch", "OpenCV", "Deep Learning", "Image Segmentation"],
-        dataset: "Labelled bridge inspection images with structural damage annotations.",
+        dataset: "Bridge inspection images with structural damage annotations.",
         result:
           "Working damage detection pipeline achieving reliable classification and segmentation of structural defects. Completed research project.",
         status: "Completed",
@@ -167,7 +167,7 @@ const categories: ResearchCategory[] = [
         dataset: "ClinVar — pathogenic and benign variant labels across multiple gene regions.",
         result:
           "Reusable benchmarking framework successfully applied to Evo2 and AlphaGenome evaluation. Baseline results established.",
-        status: "Ongoing",
+        status: "Completed",
       },
     ],
   },
@@ -189,7 +189,7 @@ export default function ResearchPage() {
   return (
     <div className="relative min-h-screen bg-ink-black text-foreground selection:bg-gold selection:text-ink-black">
       <CinematicBackground
-        image="/archive-bg.png"
+        image="/shrine-bg.png"
         overlayIntensity="medium"
         positionDesktop="object-center"
         positionMobile="object-center"
@@ -226,11 +226,11 @@ export default function ResearchPage() {
 
             {/* Vertical rule */}
             <div className="relative flex flex-col gap-1">
-              <div aria-hidden="true" className="absolute left-[17px] top-3 bottom-3 w-px bg-gradient-to-b from-gold/40 via-mist/15 to-transparent" />
-
-              {categories.map((cat) => {
+              {categories.map((cat, index) => {
                 const Icon = cat.icon;
                 const isActive = activeCategory === cat.id;
+                const isFirst = index === 0;
+                const isLast = index === categories.length - 1;
                 return (
                   <button
                     key={cat.id}
@@ -243,12 +243,24 @@ export default function ResearchPage() {
                       isActive ? "bg-parchment/6" : "hover:bg-parchment/4"
                     )}
                   >
+                    {!isFirst && (
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute left-[26px] -top-0.5 bottom-1/2 w-px -translate-x-1/2 bg-gradient-to-b from-mist/20 to-gold/35 z-0"
+                      />
+                    )}
+                    {!isLast && (
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute left-[26px] top-1/2 -bottom-0.5 w-px -translate-x-1/2 bg-gradient-to-b from-gold/35 to-mist/20 z-0"
+                      />
+                    )}
                     {/* Node */}
                     <div className={clsx(
                       "relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border transition-colors duration-200",
                       isActive
-                        ? "border-gold/55 bg-gold/12 shadow-[0_0_14px_rgba(197,160,89,0.22)]"
-                        : "border-parchment/18 bg-ink-black/50 group-hover:border-mist/30"
+                        ? "border-gold/55 bg-ink-black bg-[linear-gradient(rgba(197,160,89,0.12),rgba(197,160,89,0.12))] shadow-[0_0_14px_rgba(197,160,89,0.22)]"
+                        : "border-parchment/18 bg-ink-black group-hover:border-mist/30"
                     )}>
                       <Icon size={15} className={clsx("transition-colors duration-200", isActive ? "text-gold" : "text-mist/50 group-hover:text-mist")} aria-hidden="true" />
                     </div>

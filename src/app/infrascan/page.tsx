@@ -87,22 +87,6 @@ const damageTypes: DamageType[] = [
       { x: 85, y: 35, w: 5, h: 22 },
     ],
   },
-  {
-    id: "exposed-bars",
-    label: "Exposed Rebar",
-    color: "#8b5cf6",
-    borderColor: "border-purple-500/70",
-    bgColor: "bg-purple-500/12",
-    textColor: "text-purple-400",
-    glowColor: "shadow-[0_0_16px_rgba(139,92,246,0.3)]",
-    severity: "high",
-    description:
-      "Corrosion-induced spalling causing active rebar exposure. High risk of section loss and structural deterioration if untreated.",
-    regions: [
-      { x: 18, y: 62, w: 6, h: 20 },
-      { x: 85, y: 35, w: 5, h: 22 },
-    ],
-  },
 ];
 
 const severityIcon = {
@@ -121,7 +105,7 @@ export default function InfraScanPage() {
   return (
     <div className="relative min-h-screen bg-ink-black text-foreground selection:bg-amber-400/30 selection:text-white">
       <CinematicBackground
-        image="/construction-bg.png"
+        image="/stronghold-bg.png"
         overlayIntensity="medium"
         positionDesktop="object-center"
         positionMobile="object-center"
@@ -151,18 +135,10 @@ export default function InfraScanPage() {
           </p>
 
           {/* Quick Metrics */}
-          <div className="grid grid-cols-2 gap-3 border border-parchment/12 bg-ink-black/40 p-4 backdrop-blur-sm">
-            <div>
-              <p className="text-[10px] uppercase tracking-[0.2em] text-crimson">Detect Precision</p>
-              <p className="font-serif text-2xl uppercase tracking-wider text-amber-400">93.8%</p>
-            </div>
+          <div className="grid grid-cols-2 gap-3 border border-parchment/12 bg-ink-black/40 p-4 backdrop-blur-sm self-start">
             <div>
               <p className="text-[10px] uppercase tracking-[0.2em] text-crimson">Defect Classes</p>
               <p className="font-serif text-2xl uppercase tracking-wider text-off-white">4 Main</p>
-            </div>
-            <div>
-              <p className="text-[10px] uppercase tracking-[0.2em] text-crimson">Inference Time</p>
-              <p className="font-serif text-2xl uppercase tracking-wider text-off-white">~42ms</p>
             </div>
             <div>
               <p className="text-[10px] uppercase tracking-[0.2em] text-crimson">Model Core</p>
@@ -195,7 +171,6 @@ export default function InfraScanPage() {
                 <p className="text-sm leading-6 text-mist/75 mb-4">{dt.description}</p>
                 <div className="mt-auto flex items-center justify-between border-t border-parchment/10 pt-3 text-xs font-mono text-mist/60">
                   <span>CODEBRIM Defect</span>
-                  <span className="text-amber-400">{dt.regions.length} Detected Regions</span>
                 </div>
               </button>
             );
@@ -216,7 +191,7 @@ export default function InfraScanPage() {
             <div>
               <p className="mb-2 text-[10px] uppercase tracking-[0.24em] text-crimson">Approach</p>
               <p className="text-sm leading-6 text-mist/80">
-                Deep learning models trained on labelled bridge imagery to perform multi-label damage classification and region segmentation. Standard evaluation metrics applied to assess detection performance.
+                Deep learning models trained on bridge inspection imagery to perform multi-label damage classification and region segmentation. Standard evaluation metrics applied to assess detection performance.
               </p>
             </div>
             <div>

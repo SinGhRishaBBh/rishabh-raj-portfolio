@@ -114,7 +114,7 @@ const researchSections = [
     title: "Results",
     icon: GitCompareArrows,
     content:
-      "The benchmarking pipeline was successfully executed on NVIDIA DGX HPC infrastructure at CSIR–IGIB, managed through SLURM and PBS job schedulers. Results established baseline variant-effect prediction performance for both models on the evaluated datasets. Specific numerical results are part of ongoing institutional research.",
+      "The benchmarking pipeline was successfully executed on NVIDIA DGX HPC infrastructure at CSIR–IGIB, managed through SLURM and PBS job schedulers. Results established baseline variant-effect prediction performance for both models on the evaluated datasets.",
   },
   {
     id: "interpretation",
@@ -170,7 +170,7 @@ export default function EvoGenomePage() {
   return (
     <div className="relative min-h-screen bg-ink-black text-foreground selection:bg-cyan-400/30 selection:text-white">
       <CinematicBackground
-        image="/genomics-bg.png"
+        image="/project-evo2.png"
         overlayIntensity="medium"
         positionDesktop="object-center"
         positionMobile="object-center"
@@ -339,6 +339,7 @@ export default function EvoGenomePage() {
               </div>
             </div>
           </div>
+        </div>
 
         {/* ── Infrastructure strip ── */}
         <div className="mb-12 border border-parchment/12 bg-ink-black/40 backdrop-blur-md p-6 rounded-sm">
@@ -370,7 +371,6 @@ export default function EvoGenomePage() {
             <ArrowRight size={12} />
           </Link>
         </footer>
-        </div>
       </div>
       </CinematicBackground>
     </div>

@@ -30,8 +30,8 @@ const contactItems = [
   {
     id: "linkedin",
     label: "LinkedIn",
-    value: "linkedin.com/in/rishabhraj-767b13212",
-    href: "https://linkedin.com/in/rishabhraj-767b13212",
+    value: "linkedin.com/in/rishabh-raj-767b13212",
+    href: "https://www.linkedin.com/in/rishabh-raj-767b13212/",
     icon: Globe,
     description: "Professional network",
     ariaLabel: "Visit Rishabh Raj's LinkedIn profile",
@@ -40,8 +40,8 @@ const contactItems = [
   {
     id: "github",
     label: "GitHub",
-    value: "github.com/rishabhraj",
-    href: "https://github.com/rishabhraj",
+    value: "github.com/SinGhRishaBBh",
+    href: "https://github.com/SinGhRishaBBh",
     icon: GitFork,
     description: "Code & repositories",
     ariaLabel: "Visit Rishabh Raj's GitHub profile",
@@ -69,7 +69,7 @@ export default function ContactPage() {
       >
         {/* Try background image first; CSS scene renders beneath as fallback */}
         <Image
-          src="/contact-bg.png"
+          src="/shrine-bg.png"
           alt=""
           fill
           priority

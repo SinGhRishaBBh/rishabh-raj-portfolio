@@ -38,8 +38,8 @@ export default function AboutPage() {
         positionDesktop="object-center"
         positionMobile="object-left"
       >
-        <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-7xl flex-col justify-end px-5 pb-20 pt-32 sm:px-8 md:px-12 lg:px-16 lg:py-24">
-          <div className="grid items-end gap-8 lg:grid-cols-[0.85fr_1.15fr] xl:gap-16">
+        <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-7xl flex-col justify-start px-5 pb-20 pt-36 sm:px-8 md:px-12 lg:px-16 lg:pb-24 lg:pt-44">
+          <div className="grid items-start gap-8 lg:grid-cols-[0.85fr_1.15fr] xl:gap-16">
             <div className="pb-0 lg:pb-10">
               <p className="mb-4 text-xs font-light uppercase tracking-[0.32em] text-crimson sm:text-sm">
                 02 - The Shrine
