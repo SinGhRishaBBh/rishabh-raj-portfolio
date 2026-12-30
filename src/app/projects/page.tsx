@@ -4,9 +4,10 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import clsx from "clsx";
-import { Dna, Wind, Building2, Stethoscope, Network, ArrowLeft, ArrowRight } from "lucide-react";
+import { Dna, Wind, Building2, Stethoscope, Network, ArrowLeft, ArrowRight, Sparkles } from "lucide-react";
 import { CinematicBackground } from "@/components/ui/CinematicBackground";
 import { projectsData } from "@/content/projects";
+import { projectExplainers } from "@/content/projectExplainers";
 
 const focusLabel = {
   research: "Research",
@@ -139,6 +140,16 @@ export default function ProjectsPage() {
                           </span>
                         )}
                       </div>
+
+                      {projectExplainers[project.id] && (
+                        <div className="mt-auto flex items-center justify-between border-t border-parchment/10 pt-3 text-[11px] font-mono uppercase tracking-[0.16em] text-gold">
+                          <span className="inline-flex items-center gap-1.5">
+                            <Sparkles size={12} aria-hidden="true" />
+                            Explore How It Works
+                          </span>
+                          <ArrowRight size={12} className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                        </div>
+                      )}
                     </div>
                   </Link>
                 </div>

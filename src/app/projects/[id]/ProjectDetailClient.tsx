@@ -3,8 +3,10 @@
 import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ExternalLink, GitFork, FlaskConical, HelpCircle, Code, Cpu, Award } from "lucide-react";
+import { ArrowLeft, ArrowRight, ExternalLink, GitFork, FlaskConical, HelpCircle, Code, Cpu, Award, Sparkles } from "lucide-react";
 import { projectsData } from "@/content/projects";
+import { projectExplainers } from "@/content/projectExplainers";
+import { InteractiveExplainer } from "@/components/projects/InteractiveExplainer";
 import { CinematicBackground } from "@/components/ui/CinematicBackground";
 
 interface ProjectDetailClientProps {
@@ -32,7 +34,16 @@ export default function ProjectDetailClient({ id }: ProjectDetailClientProps) {
         positionMobile="object-center"
       >
         <div className="relative z-10 mx-auto w-full max-w-4xl px-5 pb-32 pt-36 sm:px-8 md:px-12 lg:pt-44">
-          
+          <div className="mb-8">
+            <Link
+              href="/projects"
+              className="inline-flex items-center gap-2 border border-parchment/20 bg-ink-black/60 px-4 py-2 text-xs font-mono uppercase tracking-[0.2em] text-mist backdrop-blur-sm transition-colors hover:border-gold hover:text-white hover:bg-parchment/10 focus:outline-none focus:ring-2 focus:ring-gold rounded-sm"
+            >
+              <ArrowLeft size={14} aria-hidden="true" />
+              <span>BACK TO THE LABORATORY</span>
+            </Link>
+          </div>
+
           {/* Breadcrumbs */}
           <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs font-mono tracking-widest text-mist/60">
             <Link href="/" className="hover:text-gold transition-colors focus:ring-2 focus:ring-gold rounded-xs px-1">HOME</Link>
@@ -57,6 +68,15 @@ export default function ProjectDetailClient({ id }: ProjectDetailClientProps) {
 
           {/* Action Links */}
           <div className="flex flex-wrap gap-4 mb-12">
+            {projectExplainers[project.id] && (
+              <a
+                href="#how-it-works"
+                className="inline-flex items-center gap-2.5 border border-gold bg-gold/15 px-5 py-2.5 text-xs uppercase tracking-wider text-gold hover:bg-gold hover:text-ink-black transition-colors focus:ring-2 focus:ring-gold"
+              >
+                <Sparkles size={14} />
+                Explore How It Works
+              </a>
+            )}
             {project.projectUrl && (
               <a
                 href={project.projectUrl}
@@ -148,6 +168,13 @@ export default function ProjectDetailClient({ id }: ProjectDetailClientProps) {
               </div>
               <p className="text-base leading-8 text-mist/80 font-light">{project.contribution}</p>
             </section>
+
+            {projectExplainers[project.id] && (
+              <>
+                <hr className="border-parchment/10" />
+                <InteractiveExplainer projectId={project.id} />
+              </>
+            )}
           </div>
 
           <hr className="border-parchment/10 my-16" />

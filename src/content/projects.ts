@@ -40,10 +40,10 @@ export const projectsData: ProjectDetail[] = [
     architecture:
       "Orchestrated multi-GPU parallel inference using SLURM and PBS job schedulers across NVIDIA DGX systems. Implemented data parsing modules optimized for genomic file formats (VCF/FASTA).",
     results:
-      "Achieved high-throughput model evaluation, establishing baseline variant-effect prediction scores for ClinVar variants in a reproducible environment.",
+      "Evaluated ~8,400 ClinVar–COSMIC intersecting cancer-associated variants (including BRCA1 and TP53) using Spearman correlation, built an Evo2 embedding-difference LightGBM classifier on ~25,000 ClinVar variants against a log-likelihood baseline, and validated Evo2 7B GPU/HPC reproducibility (Pearson r > 0.998 across 720 variants).",
     contribution:
-      "Built and deployed the pipeline, configured job schedulers on the NVIDIA DGX cluster, optimized multi-GPU inference throughput, and generated validation metrics.",
-    technologies: ["Evo2", "AlphaGenome", "PyTorch", "CUDA", "SLURM", "PBS", "DGX", "Python", "HPC", "Genomics"],
+      "Built and deployed the benchmarking pipeline with Singularity containers and SLURM workflows on GPU/HPC systems, performed Spearman correlation comparisons, and trained the LightGBM pathogenicity classifier.",
+    technologies: ["Evo2", "AlphaGenome", "Python", "PyTorch", "LightGBM", "ClinVar", "COSMIC", "CUDA", "SLURM", "Singularity"],
     highlights: [
       "Designed end-to-end evaluation pipeline for Evo2 and AlphaGenome foundation models",
       "Executed large-scale distributed inference on NVIDIA DGX HPC infrastructure",
@@ -67,14 +67,14 @@ export const projectsData: ProjectDetail[] = [
     problem:
       "Urban environments suffer from highly localized, dynamic pollution changes. Traditional static sensors lack the predictive modeling necessary to forecast health risks in real time.",
     approach:
-      "Utilized LSTM and XGBoost models trained on historic environmental data to predict AQI values, deployed a FastAPI backend for real-time inference, and constructed a modern React map visualization layer.",
+      "Combined LSTM and XGBoost in an ensemble forecasting workflow on historical environmental data, served through a FastAPI backend with MongoDB persistence and a Next.js / TypeScript / Leaflet map dashboard.",
     architecture:
-      "Distributed microservice setup with FastAPI handling database transactions (PostgreSQL/MongoDB) and model execution, communicating with a lightweight frontend over REST APIs.",
+      "Next.js, React, TypeScript, Tailwind CSS, and Leaflet dashboard communicating with a FastAPI backend, Python LSTM–XGBoost prediction workflow, and MongoDB.",
     results:
-      "Developed a working forecasting model with high validation accuracy, yielding a comprehensive monitoring suite submitted for CSIR-CRRI technical publication.",
+      "LSTM–XGBoost ensemble achieved MAE 23.71 and MAPE 11.90% on held-out data (LSTM-specific R²: 0.88), alongside a monitoring suite submitted for CSIR–CRRI technical publication.",
     contribution:
-      "Trained the predictive ML models, built backend APIs, established the database schema, and implemented the frontend map dashboard.",
-    technologies: ["Python", "FastAPI", "Machine Learning", "Scikit-learn", "Pandas", "PostgreSQL", "React", "Data Visualization"],
+      "Contributed to LSTM and XGBoost model development and evaluation, FastAPI endpoints, MongoDB integration, and the Next.js / Leaflet dashboard UI.",
+    technologies: ["Python", "LSTM", "XGBoost", "FastAPI", "Next.js", "React", "TypeScript", "Tailwind CSS", "MongoDB", "Leaflet"],
     highlights: [
       "Developed ML models for air quality index prediction and environmental data analysis",
       "Built backend data ingestion and prediction APIs using FastAPI",
@@ -98,14 +98,14 @@ export const projectsData: ProjectDetail[] = [
     problem:
       "Manual structural inspections of large-scale infrastructure are slow, dangerous, subjective, and prone to error, delaying critical maintenance interventions.",
     approach:
-      "Trained custom convolutional models on the CODEBRIM dataset for multi-label classification and spatiotemporal defect segmentation, combining PyTorch with OpenCV processing filters.",
+      "Built a bridge defect detection system on the dacl10k dataset using Swin-B with Grad-CAM visual explanations and generated PDF reports, alongside earlier SegFormer-B4 semantic segmentation on a 6-class imbalanced dataset.",
     architecture:
-      "Modular image-processing pipeline where incoming inspection high-res frames are tiled, passed through classification heads, and segmented to localize structural anomalies.",
+      "Python and PyTorch vision models (Swin-B with Grad-CAM; earlier SegFormer-B4) served via FastAPI with ReportLab PDF report generation and an interactive inspection dashboard UI.",
     results:
-      "A robust computer vision prototype producing high classification accuracy and precise localization of spallation, cracks, and rust patches.",
+      "Delivered an end-to-end inspection prototype producing defect predictions, Grad-CAM visual explanations, and downloadable ReportLab PDF reports in the dashboard UI.",
     contribution:
-      "Designed and implemented the classification and segmentation models and integrated the inspection visualizer overlay.",
-    technologies: ["Python", "PyTorch", "OpenCV", "Image Classification", "Segmentation", "Deep Learning", "Computer Vision"],
+      "Developed the Swin-B / Grad-CAM and earlier SegFormer-B4 workflows, FastAPI backend, ReportLab PDF report generator, and dashboard UI.",
+    technologies: ["Python", "PyTorch", "Swin-B", "SegFormer-B4", "Grad-CAM", "FastAPI", "ReportLab", "dacl10k"],
     highlights: [
       "Built image classification and segmentation pipeline for structural damage detection",
       "Trained deep learning models on bridge inspection image datasets",
@@ -133,11 +133,11 @@ export const projectsData: ProjectDetail[] = [
     architecture:
       "Client-server architecture with a React Native (Expo, TypeScript) frontend and a Python backend using MedGemma, LiteRT-LM, and Gradio on Hugging Face Spaces, streaming responses over REST API and Server-Sent Events.",
     results:
-      "Working multilingual clinical lab explanation and triage prototype supporting English, Hindi, and Hinglish. Intended strictly for informational use and not clinically validated.",
+      "Working multilingual clinical lab explanation and triage prototype supporting English, Hindi, and Hinglish with CPU inference (dynamic token budgeting and KV-cache continuation) and 15/15 Python–TypeScript safety parity tests. Informational only and not clinically validated.",
     contribution:
-      "Designed and implemented the multilingual lab explanation and triage workflow, Python/Gradio backend on Hugging Face Spaces, and React Native / Expo TypeScript client with REST API and Server-Sent Events streaming.",
+      "Built the multilingual lab explanation and triage workflow, deterministic pre-LLM safety checks, Python/Gradio backend on Hugging Face Spaces, and React Native / Expo TypeScript client with REST API and Server-Sent Events streaming.",
     technologies: [
-      "MedGemma",
+      "MedGemma 2 E4B",
       "LiteRT-LM",
       "Python",
       "Gradio",
