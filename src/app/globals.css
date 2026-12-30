@@ -7,10 +7,10 @@
   --color-ink-black: #0f1011;
   --color-charcoal: #1f2022;
   --color-parchment: #f4f1ea;
-  --color-off-white: #fdfdfd;
-  --color-crimson: #8b2635; /* muted crimson */
+  --color-off-white: #f3efe6; /* warm off-white */
+  --color-crimson: #d45668; /* controlled, legible crimson on dark */
   --color-forest: #1e3a29; /* dark forest green */
-  --color-mist: #a9aeb1; /* mist gray */
+  --color-mist: #ccc7be; /* readable light warm grey */
   --color-gold: #c5a059; /* subtle gold */
 
   --font-serif: var(--font-cinzel);
@@ -28,4 +28,17 @@ body {
   color: var(--color-foreground);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+}
+
+body[data-lab-expanded="true"] main {
+  z-index: 60;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

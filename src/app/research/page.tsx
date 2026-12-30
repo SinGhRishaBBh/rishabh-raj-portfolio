@@ -221,7 +221,7 @@ export default function ResearchPage() {
             {/* Decorative scroll icon */}
             <div className="mb-6 flex items-center gap-3">
               <ScrollText size={16} className="text-gold/70" aria-hidden="true" />
-              <span className="text-[10px] uppercase tracking-[0.3em] text-mist/50">Research Areas</span>
+              <span className="text-[10px] uppercase tracking-[0.3em] text-mist/80">Research Areas</span>
             </div>
 
             {/* Vertical rule */}
@@ -262,19 +262,19 @@ export default function ResearchPage() {
                         ? "border-gold/55 bg-ink-black bg-[linear-gradient(rgba(197,160,89,0.12),rgba(197,160,89,0.12))] shadow-[0_0_14px_rgba(197,160,89,0.22)]"
                         : "border-parchment/18 bg-ink-black group-hover:border-mist/30"
                     )}>
-                      <Icon size={15} className={clsx("transition-colors duration-200", isActive ? "text-gold" : "text-mist/50 group-hover:text-mist")} aria-hidden="true" />
+                      <Icon size={15} className={clsx("transition-colors duration-200", isActive ? "text-gold" : "text-mist/80 group-hover:text-parchment")} aria-hidden="true" />
                     </div>
 
                     <div className="min-w-0 flex-1">
                       <span className={clsx(
                         "block text-[11px] uppercase tracking-[0.22em] transition-colors duration-200",
-                        isActive ? "text-mist/60" : "text-mist/35"
+                        isActive ? "text-mist/85" : "text-mist/75"
                       )}>
                         {cat.number}
                       </span>
                       <span className={clsx(
                         "block font-serif text-base uppercase tracking-[0.1em] leading-tight mt-0.5 transition-colors duration-200",
-                        isActive ? "text-off-white" : "text-mist/70 group-hover:text-parchment"
+                        isActive ? "text-off-white" : "text-mist/85 group-hover:text-parchment"
                       )}>
                         {cat.label}
                       </span>
@@ -302,7 +302,7 @@ export default function ResearchPage() {
                   <h2 className="font-serif text-2xl md:text-3xl uppercase tracking-[0.1em] text-off-white">
                     {activeData.label}
                   </h2>
-                  <p className="text-xs text-mist/45 mt-0.5 uppercase tracking-[0.2em]">
+                  <p className="text-xs text-mist/80 mt-0.5 uppercase tracking-[0.2em]">
                     {activeData.cards.length} {activeData.cards.length === 1 ? "Entry" : "Entries"}
                   </p>
                 </div>

@@ -1,15 +1,17 @@
 "use client";
 
-import React, { useState, useSyncExternalStore } from "react";
+import React, { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import clsx from "clsx";
 import {
+  ArrowLeft,
   Box,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   FlaskConical,
   Info,
   Layers,
   Maximize2,
-  Minimize2,
   Sparkles,
 } from "lucide-react";
 import { projectExplainers, type ScatterSamplePoint } from "@/content/projectExplainers";
@@ -50,7 +52,11 @@ export function InteractiveExplainer({ projectId }: InteractiveExplainerProps) {
   const [activeStage, setActiveStage] = useState(0);
   const [showTechnical, setShowTechnical] = useState(false);
   const [expanded3D, setExpanded3D] = useState(false);
+  const [stageDrawerOpen, setStageDrawerOpen] = useState(false);
   const [iframeFailed, setIframeFailed] = useState(false);
+  const expandBtnRef = useRef<HTMLButtonElement>(null);
+  const backBtnRef = useRef<HTMLButtonElement>(null);
+  const savedScrollYRef = useRef(0);
   const webglOk = useSyncExternalStore(
     () => () => {},
     () => detectWebGL(),
@@ -81,6 +87,56 @@ export function InteractiveExplainer({ projectId }: InteractiveExplainerProps) {
   const [defectClass, setDefectClass] = useState<"crack" | "spallation" | "efflorescence" | "exposed-bars">("crack");
   const [infraModel, setInfraModel] = useState<"swin" | "segformer" | "gradcam">("swin");
 
+  const openExpanded = useCallback(() => {
+    savedScrollYRef.current = window.scrollY;
+    setStageDrawerOpen(false);
+    setExpanded3D(true);
+    if (!window.history.state?.labExpanded) {
+      window.history.pushState({ ...window.history.state, labExpanded: true }, "");
+    }
+  }, []);
+
+  const closeExpanded = useCallback((fromPopState = false) => {
+    setExpanded3D(false);
+    if (!fromPopState && window.history.state?.labExpanded) {
+      window.history.back();
+    }
+    requestAnimationFrame(() => {
+      window.scrollTo({ top: savedScrollYRef.current, behavior: "instant" as ScrollBehavior });
+      expandBtnRef.current?.focus();
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!expanded3D) {
+      delete document.body.dataset.labExpanded;
+      document.body.style.overflow = "";
+      return;
+    }
+    document.body.dataset.labExpanded = "true";
+    document.body.style.overflow = "hidden";
+    const t = requestAnimationFrame(() => backBtnRef.current?.focus());
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeExpanded();
+      }
+    };
+    const onPopState = () => {
+      closeExpanded(true);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("popstate", onPopState);
+    return () => {
+      cancelAnimationFrame(t);
+      delete document.body.dataset.labExpanded;
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("popstate", onPopState);
+    };
+  }, [expanded3D, closeExpanded]);
+
   if (!data) return null;
 
   const stage = data.stages[activeStage];
@@ -100,87 +156,169 @@ export function InteractiveExplainer({ projectId }: InteractiveExplainerProps) {
             Interactive Walkthrough
           </h2>
         </div>
-        <span className="inline-flex w-fit max-w-full items-center gap-1.5 rounded-sm border border-parchment/15 bg-ink-black/60 px-2.5 py-1 text-[10px] sm:text-[11px] font-mono text-mist/80">
+        <span className="inline-flex w-fit max-w-full items-center gap-1.5 rounded-sm border border-parchment/15 bg-ink-black/65 px-2.5 py-1 text-[10px] sm:text-[11px] font-mono text-parchment/85">
           <Info size={12} className="text-gold shrink-0" aria-hidden="true" />
           <span className="truncate sm:whitespace-normal">{data.disclaimer}</span>
         </span>
       </div>
 
-      {/* Teardown 3D Simulation Frame */}
-      <div className="relative overflow-hidden rounded-sm border border-gold/25 bg-ink-black/80 shadow-[0_20px_60px_rgba(0,0,0,0.6)]">
-        <div className="flex items-center justify-between gap-2 border-b border-parchment/10 px-3 sm:px-4 py-2 text-[11px] font-mono text-mist/70">
-          <div className="flex min-w-0 items-center gap-2">
-            <span className="h-2 w-2 shrink-0 rounded-full bg-cyan-400" aria-hidden="true" />
-            <span className="truncate text-parchment/90">{data.teardownTitle}</span>
-            <span className="hidden md:inline shrink-0 whitespace-nowrap text-mist/55">
-              · Drag to orbit · Scroll to zoom
-            </span>
-          </div>
-          <button
-            type="button"
-            onClick={() => setExpanded3D((v) => !v)}
-            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap border border-parchment/15 px-2.5 py-1 text-[10px] uppercase tracking-wider text-parchment/80 hover:border-gold/50 hover:text-gold"
-          >
-            {expanded3D ? <Minimize2 size={12} /> : <Maximize2 size={12} />}
-            {expanded3D ? "Compact" : "Expand"}
-          </button>
-        </div>
-
-        {webglOk === false || iframeFailed ? (
-          <div className="flex flex-col items-center justify-center gap-3 px-6 py-12 sm:py-16 text-center">
-            <FlaskConical size={28} className="text-gold/70" aria-hidden="true" />
-            <p className="font-serif text-lg uppercase tracking-wider text-off-white">
-              3D WebGL View Unavailable
-            </p>
-            <p className="max-w-md text-xs leading-6 text-mist/75">
-              Your browser or environment does not support WebGL rendering. Use the interactive 6-stage walkthrough below to explore the conceptual pipeline and verified research results.
-            </p>
-          </div>
-        ) : (
-          <iframe
-            src={data.teardownSrc}
-            title={data.teardownTitle}
-            loading="lazy"
-            onError={() => setIframeFailed(true)}
-            className={clsx(
-              "w-full border-0 bg-[#0f1011] transition-[height] duration-200",
-              expanded3D ? "h-[460px] sm:h-[580px]" : "h-[340px] sm:h-[440px] lg:h-[500px]"
-            )}
-          />
+      {/* Teardown 3D Simulation & Expanded Laboratory Dialog (single mounted iframe preserves all 3D state) */}
+      <div
+        onClick={expanded3D ? (e) => { if (e.target === e.currentTarget) closeExpanded(); } : undefined}
+        className={clsx(
+          expanded3D
+            ? "fixed inset-0 z-50 flex items-center justify-center bg-[#060708]/60 backdrop-blur-[8px] p-2 sm:p-6 lg:p-10 transition-all duration-200 motion-reduce:transition-none"
+            : "space-y-6 sm:space-y-8"
         )}
-      </div>
-
-      {/* 6-Stage Progressive Stepper */}
-      <div className="rounded-sm border border-parchment/14 bg-ink-black/55 p-4 sm:p-6 lg:p-7 backdrop-blur-md space-y-5">
+      >
         <div
-          className="flex items-center gap-2 overflow-x-auto pb-1 lg:flex-wrap lg:overflow-visible lg:pb-0"
-          role="tablist"
-          aria-label="Learning stages"
+          role={expanded3D ? "dialog" : undefined}
+          aria-modal={expanded3D ? true : undefined}
+          aria-labelledby={expanded3D ? "expanded-lab-title" : undefined}
+          className={clsx(
+            expanded3D
+              ? "flex h-full w-full max-w-[1440px] max-h-[96dvh] sm:max-h-[90dvh] flex-col overflow-hidden rounded-sm border border-gold/40 bg-[#0d0e10] shadow-[0_28px_90px_rgba(0,0,0,0.85)]"
+              : "space-y-6 sm:space-y-8"
+          )}
         >
-          {data.stages.map((s, idx) => (
-            <button
-              key={s.number}
-              type="button"
-              role="tab"
-              aria-selected={activeStage === idx}
-              onClick={(e) => {
-                setActiveStage(idx);
-                e.currentTarget.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
-              }}
-              className={clsx(
-                "shrink-0 whitespace-nowrap px-3.5 py-2 box-border text-[11px] font-mono uppercase tracking-wider border transition-colors text-center",
-                activeStage === idx
-                  ? "border-gold bg-gold/15 text-off-white"
-                  : "border-parchment/14 bg-ink-black/40 text-mist/70 hover:border-parchment/30 hover:text-parchment"
-              )}
-            >
-              0{s.number} · {s.shortLabel}
-            </button>
-          ))}
-        </div>
+          {/* 3D Viewport Container */}
+          <div
+            className={clsx(
+              "relative flex flex-col overflow-hidden bg-ink-black/80",
+              expanded3D
+                ? "flex-1 min-h-0"
+                : "rounded-sm border border-gold/25 shadow-[0_20px_60px_rgba(0,0,0,0.6)]"
+            )}
+          >
+            {expanded3D ? (
+              <div className="flex items-center justify-between gap-2 sm:gap-4 border-b border-parchment/14 bg-[#101113] px-3 sm:px-4 py-2.5 shrink-0">
+                <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+                  <button
+                    ref={backBtnRef}
+                    type="button"
+                    onClick={() => closeExpanded()}
+                    className="inline-flex shrink-0 items-center gap-1.5 border border-parchment/25 bg-ink-black px-3 py-1.5 text-xs font-mono uppercase tracking-wider text-parchment hover:border-gold hover:text-gold focus:outline-none focus:ring-2 focus:ring-gold rounded-sm transition-colors motion-reduce:transition-none"
+                  >
+                    <ArrowLeft size={14} aria-hidden="true" />
+                    <span>Back</span>
+                  </button>
+                  <h3
+                    id="expanded-lab-title"
+                    className="truncate font-serif text-sm sm:text-base uppercase tracking-[0.08em] text-off-white"
+                  >
+                    {data.title}
+                  </h3>
+                </div>
+                <span className="hidden md:inline-flex shrink-0 items-center gap-1.5 rounded-sm border border-parchment/15 bg-ink-black/75 px-2.5 py-1 text-[10px] font-mono text-parchment/85">
+                  <Info size={11} className="text-gold shrink-0" aria-hidden="true" />
+                  <span className="max-w-[340px] truncate">{data.disclaimer}</span>
+                </span>
+              </div>
+            ) : (
+              <div className="flex items-center justify-between gap-2 border-b border-parchment/12 px-3 sm:px-4 py-2 text-[11px] font-mono text-mist/85">
+                <div className="flex min-w-0 items-center gap-2">
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-cyan-400/90" aria-hidden="true" />
+                  <span className="truncate text-parchment/95">{data.teardownTitle}</span>
+                  <span className="hidden md:inline shrink-0 whitespace-nowrap text-mist/75">
+                    · Drag to orbit · Scroll to zoom
+                  </span>
+                </div>
+                <button
+                  ref={expandBtnRef}
+                  type="button"
+                  aria-label="Expand 3D laboratory view"
+                  onClick={openExpanded}
+                  className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap border border-parchment/20 px-2.5 py-1 text-[10px] uppercase tracking-wider text-parchment/90 hover:border-gold/60 hover:text-gold focus:outline-none focus:ring-2 focus:ring-gold rounded-sm transition-colors motion-reduce:transition-none"
+                >
+                  <Maximize2 size={12} aria-hidden="true" />
+                  Expand
+                </button>
+              </div>
+            )}
 
-        {/* Active Stage Content */}
-        <div className="space-y-4 border-t border-parchment/10 pt-4 sm:pt-5">
+            {webglOk === false || iframeFailed ? (
+              <div className="flex flex-1 flex-col items-center justify-center gap-3 px-6 py-12 sm:py-16 text-center">
+                <FlaskConical size={28} className="text-gold/70" aria-hidden="true" />
+                <p className="font-serif text-lg uppercase tracking-wider text-off-white">
+                  3D WebGL View Unavailable
+                </p>
+                <p className="max-w-md text-xs leading-6 text-mist/75">
+                  Your browser or environment does not support WebGL rendering. Use the interactive 6-stage walkthrough below to explore the conceptual pipeline and verified research results.
+                </p>
+              </div>
+            ) : (
+              <iframe
+                src={data.teardownSrc}
+                title={data.teardownTitle}
+                loading="lazy"
+                onError={() => setIframeFailed(true)}
+                className={clsx(
+                  "w-full border-0 bg-[#0f1011]",
+                  expanded3D
+                    ? "flex-1 min-h-0 h-full"
+                    : "h-[340px] sm:h-[440px] lg:h-[500px]"
+                )}
+              />
+            )}
+          </div>
+
+          {/* 6-Stage Progressive Stepper (inline below 3D or collapsible bottom bar in Expanded mode) */}
+          <div
+            className={clsx(
+              "bg-ink-black/55 backdrop-blur-md",
+              expanded3D
+                ? "shrink-0 border-t border-parchment/14 px-3 sm:px-4 py-2.5 space-y-3"
+                : "rounded-sm border border-parchment/14 p-4 sm:p-6 lg:p-7 space-y-5"
+            )}
+          >
+            <div className="flex items-center justify-between gap-2">
+              <div
+                className="flex min-w-0 flex-1 items-center gap-2 overflow-x-auto pb-1 lg:flex-wrap lg:overflow-visible lg:pb-0"
+                role="tablist"
+                aria-label="Learning stages"
+              >
+                {data.stages.map((s, idx) => (
+                  <button
+                    key={s.number}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeStage === idx}
+                    onClick={(e) => {
+                      setActiveStage(idx);
+                      if (expanded3D) setStageDrawerOpen(true);
+                      e.currentTarget.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+                    }}
+                    className={clsx(
+                      "shrink-0 whitespace-nowrap px-3.5 py-2 box-border text-[11px] font-mono uppercase tracking-wider border transition-colors motion-reduce:transition-none text-center focus:outline-none focus-visible:ring-2 focus-visible:ring-gold",
+                      activeStage === idx
+                        ? "border-gold bg-gold/20 text-off-white font-medium"
+                        : "border-parchment/22 bg-[#141518]/85 text-[#d4cfc6] hover:border-parchment/45 hover:text-off-white"
+                    )}
+                  >
+                    0{s.number} · {s.shortLabel}
+                  </button>
+                ))}
+              </div>
+              {expanded3D && (
+                <button
+                  type="button"
+                  onClick={() => setStageDrawerOpen((v) => !v)}
+                  className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap border border-parchment/20 bg-ink-black px-2.5 py-2 text-[10px] font-mono uppercase tracking-wider text-gold hover:border-gold rounded-sm"
+                >
+                  {stageDrawerOpen ? <ChevronDown size={13} /> : <ChevronUp size={13} />}
+                  <span className="hidden sm:inline">{stageDrawerOpen ? "Hide Guide" : "Stage Guide"}</span>
+                </button>
+              )}
+            </div>
+
+            {/* Active Stage Content (always shown inline; collapsible drawer in Expanded mode) */}
+            {(!expanded3D || stageDrawerOpen) && (
+              <div
+                className={clsx(
+                  "space-y-4 border-t border-parchment/10 pt-4 sm:pt-5",
+                  expanded3D && "max-h-[34dvh] overflow-y-auto pr-1"
+                )}
+              >
           <div className="flex flex-wrap items-center justify-between gap-2.5">
             <h3 className="font-serif text-lg sm:text-xl uppercase tracking-[0.08em] text-off-white">
               Stage {stage.number}: {stage.title}
@@ -242,7 +380,7 @@ export function InteractiveExplainer({ projectId }: InteractiveExplainerProps) {
                     )}
                   >
                     <span>{base}</span>
-                    <span className="text-[8px] font-normal text-mist/50">{idx + 1}</span>
+                    <span className="text-[8px] font-normal text-mist/80">{idx + 1}</span>
                   </button>
                 ))}
               </div>
@@ -278,7 +416,7 @@ export function InteractiveExplainer({ projectId }: InteractiveExplainerProps) {
               </p>
               <table className="w-full min-w-[440px] text-left text-xs">
                 <thead>
-                  <tr className="border-b border-parchment/15 font-mono text-[10px] uppercase tracking-wider text-mist/60">
+                  <tr className="border-b border-parchment/15 font-mono text-[10px] uppercase tracking-wider text-mist/85">
                     <th className="py-2 pr-4 whitespace-nowrap">Parameter</th>
                     <th className="py-2 pr-4 whitespace-nowrap">Measured</th>
                     <th className="py-2 pr-4 whitespace-nowrap">Reference Range</th>
@@ -371,7 +509,7 @@ export function InteractiveExplainer({ projectId }: InteractiveExplainerProps) {
           {projectId === "graph-memory" && stage.number === 1 && (
             <div className="mt-4 grid gap-3 sm:grid-cols-2 text-xs">
               <div className="border border-parchment/12 bg-ink-black/60 p-4">
-                <p className="font-mono text-[10px] uppercase tracking-wider text-mist/60 mb-2">Unstructured Information</p>
+                <p className="font-mono text-[10px] uppercase tracking-wider text-mist/85 mb-2">Unstructured Information</p>
                 <p className="text-mist/80 italic leading-5">
                   &ldquo;Rishabh is building Graph Memory in Python and using KuzuDB while exploring LiquidAI LFM2-1.2B.&rdquo;
                 </p>
@@ -775,6 +913,9 @@ export function InteractiveExplainer({ projectId }: InteractiveExplainerProps) {
               ))}
             </div>
           )}
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </section>

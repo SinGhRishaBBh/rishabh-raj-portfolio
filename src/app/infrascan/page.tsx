@@ -169,7 +169,7 @@ export default function InfraScanPage() {
                 </div>
                 <h3 className="font-serif text-xl uppercase tracking-wider text-off-white mb-2">{dt.label}</h3>
                 <p className="text-sm leading-6 text-mist/75 mb-4">{dt.description}</p>
-                <div className="mt-auto flex items-center justify-between border-t border-parchment/10 pt-3 text-xs font-mono text-mist/60">
+                <div className="mt-auto flex items-center justify-between border-t border-parchment/15 pt-3 text-xs font-mono text-mist/85">
                   <span>CODEBRIM Defect</span>
                 </div>
               </button>

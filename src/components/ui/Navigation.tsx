@@ -104,7 +104,7 @@ export function Navigation() {
           </nav>
         </div>
 
-        <div className="z-10 text-center text-[10px] uppercase tracking-[0.3em] text-mist/40 pt-6">
+        <div className="z-10 text-center text-[10px] uppercase tracking-[0.3em] text-mist/75 pt-6">
           Press ESC to close
         </div>
       </div>

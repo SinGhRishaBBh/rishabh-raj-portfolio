@@ -62,7 +62,7 @@ export default function ProjectsPage() {
                 <div key={project.id} className="flex">
                   <Link
                     href={`/projects/${project.id}`}
-                    className="group relative flex flex-1 flex-col overflow-hidden rounded-sm border border-parchment/14 bg-ink-black/40 backdrop-blur-sm shadow-[0_20px_60px_rgba(0,0,0,0.55)] transition-colors duration-200 hover:border-parchment/30 focus:outline-none focus:ring-2 focus:ring-gold"
+                    className="group relative flex flex-1 flex-col overflow-hidden rounded-sm border border-parchment/18 bg-[#121315]/78 backdrop-blur-sm shadow-[0_20px_60px_rgba(0,0,0,0.55)] transition-colors duration-200 hover:border-gold/45 focus:outline-none focus:ring-2 focus:ring-gold"
                   >
                     {/* ── Preview Image with overlay ── */}
                     <div className="relative h-52 w-full overflow-hidden">
@@ -85,7 +85,7 @@ export default function ProjectsPage() {
 
                       {/* ── Quest label ── */}
                       <div className="absolute right-5 top-5 rounded-sm border border-parchment/20 bg-ink-black/70 px-2.5 py-1 backdrop-blur-sm">
-                        <span className="text-[10px] uppercase tracking-[0.22em] text-mist/70">
+                        <span className="text-[10px] uppercase tracking-[0.22em] text-parchment/85">
                           {project.quest}
                         </span>
                       </div>
@@ -120,7 +120,7 @@ export default function ProjectsPage() {
 
                       <div className="h-px w-12 bg-gradient-to-r from-gold/50 to-transparent" />
 
-                      <p className="flex-1 text-sm leading-6 text-mist/74">
+                      <p className="flex-1 text-sm leading-6 text-[#d0cbc2]">
                         {project.description}
                       </p>
 
@@ -129,13 +129,13 @@ export default function ProjectsPage() {
                         {project.technologies.slice(0, 4).map((tech) => (
                           <span
                             key={tech}
-                            className="inline-flex items-center border border-parchment/12 bg-parchment/5 px-2.5 py-1 text-[11px] text-parchment/70"
+                            className="inline-flex items-center border border-parchment/20 bg-parchment/8 px-2.5 py-1 text-[11px] text-[#ded9d0]"
                           >
                             {tech}
                           </span>
                         ))}
                         {project.technologies.length > 4 && (
-                          <span className="inline-flex items-center border border-parchment/12 bg-parchment/5 px-2.5 py-1 text-[11px] text-mist/50">
+                          <span className="inline-flex items-center border border-parchment/15 bg-parchment/5 px-2.5 py-1 text-[11px] text-mist/80">
                             +{project.technologies.length - 4}
                           </span>
                         )}

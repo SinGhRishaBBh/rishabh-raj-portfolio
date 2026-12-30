@@ -162,7 +162,7 @@ export default function ContactPage() {
         </h1>
 
         {/* Subtitle */}
-        <p className="mb-2 text-sm font-light uppercase tracking-[0.28em] text-parchment/70">
+        <p className="mb-2 text-sm font-light uppercase tracking-[0.28em] text-parchment/85">
           Let&apos;s Connect
         </p>
 
@@ -176,7 +176,7 @@ export default function ContactPage() {
             "Scientific AI",
           ].map((role, i) => (
             <React.Fragment key={role}>
-              <span className="text-xs uppercase tracking-[0.2em] text-mist/65 font-medium">{role}</span>
+              <span className="text-xs uppercase tracking-[0.2em] text-mist/85 font-medium">{role}</span>
               {i < 4 && <span className="text-mist/30" aria-hidden="true">·</span>}
             </React.Fragment>
           ))}
@@ -193,14 +193,14 @@ export default function ContactPage() {
               <>
                 <div className="flex items-center gap-4 min-w-0">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center border border-parchment/15 bg-parchment/5 transition-colors duration-200 group-hover:border-gold/45 group-hover:bg-gold/10">
-                    <Icon size={17} className="text-mist/70 transition-colors duration-200 group-hover:text-gold" aria-hidden="true" />
+                    <Icon size={17} className="text-mist/85 transition-colors duration-200 group-hover:text-gold" aria-hidden="true" />
                   </div>
                   <div className="text-left min-w-0">
                     <p className="text-[10px] uppercase tracking-[0.24em] font-medium text-crimson">{item.label}</p>
                     <p className="mt-0.5 text-sm sm:text-base font-normal text-parchment/90 transition-colors duration-200 group-hover:text-off-white truncate">{item.value}</p>
                   </div>
                 </div>
-                <p className="text-[10px] uppercase tracking-[0.18em] text-mist/40 transition-colors duration-200 group-hover:text-mist/70 shrink-0 hidden sm:block">
+                <p className="text-[10px] uppercase tracking-[0.18em] text-mist/75 transition-colors duration-200 group-hover:text-parchment shrink-0 hidden sm:block">
                   {item.description}
                 </p>
               </>
@@ -237,7 +237,7 @@ export default function ContactPage() {
           <p className="text-xs uppercase tracking-[0.36em] text-gold font-mono">
             The Journey Continues
           </p>
-          <p className="text-xs font-light leading-6 text-mist/60 italic">
+          <p className="text-xs font-light leading-6 text-mist/85 italic">
             &ldquo;Building intelligent systems, exploring new ideas, and turning research into useful technology.&rdquo;
           </p>
           <div className="h-px w-16 bg-gradient-to-r from-transparent via-gold/40 to-transparent" />

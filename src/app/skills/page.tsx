@@ -202,7 +202,7 @@ export default function SkillsPage() {
                     className="flex w-full items-center justify-between gap-4 p-5 text-left focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-ink-black"
                   >
                     <span className="flex items-center gap-4">
-                      <span className={isActive ? "text-gold" : "text-mist/70"}>
+                      <span className={isActive ? "text-gold" : "text-mist/85"}>
                         <Icon size={19} aria-hidden="true" />
                       </span>
                       <span>

@@ -129,7 +129,7 @@ export default function ResumePage() {
                 <div>
                   <div className="flex flex-wrap justify-between gap-2">
                     <h3 className="font-serif text-lg text-off-white">SmartBytes · Backend Engineer</h3>
-                    <span className="text-xs uppercase tracking-widest text-mist/60 font-sans">Jan 2026 – Mar 2026</span>
+                    <span className="text-xs uppercase tracking-widest text-mist/85 font-sans">Jan 2026 – Mar 2026</span>
                   </div>
                   <p className="mt-2 text-sm leading-7 text-mist/80">
                     Engineered robust RESTful backend microservices using FastAPI, Go, PostgreSQL, pgvector, and MongoDB.
@@ -139,7 +139,7 @@ export default function ResumePage() {
                 <div>
                   <div className="flex flex-wrap justify-between gap-2">
                     <h3 className="font-serif text-lg text-off-white">Vinayak Study Centre · Computer Science Instructor</h3>
-                    <span className="text-xs uppercase tracking-widest text-mist/60 font-sans">Jul 2022 – Jul 2023</span>
+                    <span className="text-xs uppercase tracking-widest text-mist/85 font-sans">Jul 2022 – Jul 2023</span>
                   </div>
                   <p className="mt-2 text-sm leading-7 text-mist/80">
                     Instructed students in computer science principles, data structures, and foundational programming.
@@ -159,15 +159,15 @@ export default function ResumePage() {
               <div className="grid gap-6 sm:grid-cols-3">
                 <div className="border border-parchment/12 bg-ink-black/40 p-5 rounded-sm">
                   <h3 className="font-serif text-base uppercase text-off-white mb-2">Evo2 Benchmarking</h3>
-                  <p className="text-xs leading-5 text-mist/70">Genomic foundation model evaluation pipeline on DGX HPC cluster.</p>
+                  <p className="text-xs leading-5 text-parchment/85">Genomic foundation model evaluation pipeline on DGX HPC cluster.</p>
                 </div>
                 <div className="border border-parchment/12 bg-ink-black/40 p-5 rounded-sm">
                   <h3 className="font-serif text-base uppercase text-off-white mb-2">AirWare</h3>
-                  <p className="text-xs leading-5 text-mist/70">Real-time air quality monitoring and environmental ML system.</p>
+                  <p className="text-xs leading-5 text-parchment/85">Real-time air quality monitoring and environmental ML system.</p>
                 </div>
                 <div className="border border-parchment/12 bg-ink-black/40 p-5 rounded-sm">
                   <h3 className="font-serif text-base uppercase text-off-white mb-2">InfraScan AI</h3>
-                  <p className="text-xs leading-5 text-mist/70">Structural damage detection using PyTorch, OpenCV & CODEBRIM.</p>
+                  <p className="text-xs leading-5 text-parchment/85">Structural damage detection using PyTorch, OpenCV & CODEBRIM.</p>
                 </div>
               </div>
             </section>
@@ -210,14 +210,14 @@ export default function ResumePage() {
                     <h3 className="font-serif text-lg text-off-white">M.Sc. in Artificial Intelligence</h3>
                     <span className="text-xs uppercase tracking-widest text-gold font-sans">2023 – 2025</span>
                   </div>
-                  <p className="text-xs text-mist/60 uppercase tracking-wider mt-0.5">Central University of South Bihar</p>
+                  <p className="text-xs text-mist/85 uppercase tracking-wider mt-0.5">Central University of South Bihar</p>
                 </div>
                 <div>
                   <div className="flex flex-wrap justify-between gap-2">
                     <h3 className="font-serif text-lg text-off-white">Bachelor of Computer Applications (BCA)</h3>
-                    <span className="text-xs uppercase tracking-widest text-mist/60 font-sans">2020 – 2023</span>
+                    <span className="text-xs uppercase tracking-widest text-mist/85 font-sans">2020 – 2023</span>
                   </div>
-                  <p className="text-xs text-mist/60 uppercase tracking-wider mt-0.5">Arcade Business College</p>
+                  <p className="text-xs text-mist/85 uppercase tracking-wider mt-0.5">Arcade Business College</p>
                 </div>
               </div>
             </section>

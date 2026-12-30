@@ -110,7 +110,7 @@ export default function Home() {
           className="absolute right-6 top-1/2 z-20 hidden -translate-y-1/2 text-right lg:block"
         >
           <div className="mb-4 text-[0.65rem] uppercase tracking-[0.32em] text-gold/90 font-mono">The Journey</div>
-          <ol className="space-y-2.5 text-[0.68rem] uppercase tracking-[0.22em] text-mist/70">
+          <ol className="space-y-2.5 text-[0.68rem] uppercase tracking-[0.22em] text-mist/85">
             {navigationItems.map((item) => (
               <li key={item.number}>
                 <Link

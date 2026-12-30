@@ -181,7 +181,7 @@ export default function ExperiencePage() {
                       >
                         <Icon
                           size={16}
-                          className={clsx("transition-colors duration-200", isActive ? "text-gold" : "text-mist/50 group-hover:text-mist")}
+                          className={clsx("transition-colors duration-200", isActive ? "text-gold" : "text-mist/80 group-hover:text-parchment")}
                           aria-hidden="true"
                         />
                       </div>
@@ -192,14 +192,14 @@ export default function ExperiencePage() {
                             ◆ Featured Research
                           </span>
                         )}
-                        <p className="block text-[11px] uppercase tracking-[0.22em] text-mist/50">{exp.period}</p>
+                        <p className="block text-[11px] uppercase tracking-[0.22em] text-mist/80">{exp.period}</p>
                         <p className={clsx(
                           "mt-1.5 font-serif uppercase tracking-[0.12em] transition-colors duration-200",
                           isActive ? "text-off-white text-lg" : "text-mist text-base group-hover:text-parchment"
                         )}>
                           {exp.org}
                         </p>
-                        <p className="mt-0.5 text-xs text-mist/60 transition-colors duration-200 group-hover:text-mist/80">
+                        <p className="mt-0.5 text-xs text-mist/85 transition-colors duration-200 group-hover:text-parchment">
                           {exp.role}
                         </p>
                       </div>
@@ -257,8 +257,8 @@ export default function ExperiencePage() {
                       <p className="text-base text-parchment/80">{active.role}</p>
                     </div>
                     <div className="shrink-0 text-right">
-                      <p className="text-sm font-light tracking-wider text-mist/70">{active.period}</p>
-                      <p className="mt-0.5 text-xs text-mist/40">{active.location}</p>
+                      <p className="text-sm font-light tracking-wider text-parchment/85">{active.period}</p>
+                      <p className="mt-0.5 text-xs text-mist/80">{active.location}</p>
                     </div>
                   </div>
 

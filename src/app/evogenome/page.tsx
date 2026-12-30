@@ -186,7 +186,7 @@ export default function EvoGenomePage() {
           <h1 className="font-serif text-[clamp(2.2rem,7vw,6rem)] uppercase leading-[0.9] tracking-[0.08em] text-off-white drop-shadow-[0_10px_38px_rgba(0,0,0,0.82)]">
             Evo2 <span className="text-cyan-300/80">×</span> AlphaGenome
           </h1>
-          <p className="mt-4 text-sm font-light uppercase tracking-[0.28em] text-parchment/70">
+          <p className="mt-4 text-sm font-light uppercase tracking-[0.28em] text-parchment/85">
             Two Models. One Biological Question.
           </p>
         </header>
@@ -233,11 +233,11 @@ export default function EvoGenomePage() {
                       "flex h-10 w-10 shrink-0 items-center justify-center rounded-sm border transition-colors duration-200",
                       isActive ? clsx(colors.border, colors.bg) : "border-parchment/15 bg-ink-black/60"
                     )}>
-                      <Icon size={18} className={clsx("transition-colors duration-200", isActive ? colors.text : "text-mist/50 group-hover:text-mist")} aria-hidden="true" />
+                      <Icon size={18} className={clsx("transition-colors duration-200", isActive ? colors.text : "text-mist/80 group-hover:text-parchment")} aria-hidden="true" />
                     </div>
 
                     <div className="flex flex-col gap-0.5 lg:items-center lg:text-center min-w-0">
-                      <span className={clsx("text-[10px] uppercase tracking-[0.2em] transition-colors duration-200", isActive ? colors.text : "text-mist/45")}>
+                      <span className={clsx("text-[10px] uppercase tracking-[0.2em] transition-colors duration-200", isActive ? colors.text : "text-mist/75")}>
                         {step.sublabel}
                       </span>
                       <span className={clsx(
